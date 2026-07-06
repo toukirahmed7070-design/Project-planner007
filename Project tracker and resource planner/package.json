@@ -1,0 +1,62 @@
+{
+  "name": "project-tracker-resource-planner",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Project Tracker & Resource Planner desktop app",
+  "author": "Project Tracker Resource Planner",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "electron:dev": "vite --host 127.0.0.1",
+    "dist:win": "pnpm build && electron-builder --win nsis --config.directories.output=D:\\PTRP-release"
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "vite": "latest",
+    "typescript": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "lucide-react": "latest",
+    "framer-motion": "latest",
+    "xlsx": "latest"
+  },
+  "devDependencies": {
+    "electron": "latest",
+    "electron-builder": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest"
+  },
+  "build": {
+    "appId": "com.projecttracker.resourceplanner",
+    "productName": "Project Tracker Resource Planner",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Project Tracker Resource Planner"
+    }
+  }
+}
